@@ -62,3 +62,32 @@ class DAO:
 
         return result
 
+
+    @staticmethod
+    def archi(self):
+
+        cnx=DBConnect.get_connection()
+
+        result=[]
+
+        if cnx is None:
+            print('database non trovato')
+            return None
+
+        cursor=cnx.cursor(dictionary=True)
+
+
+        try:
+            query= """ SELECT DISTINCT a1.id  as a1 , a2.id as a2
+                       FROM album a1 , playlist_track pt1 , track t1, album a2, playlist_track pt2, track t2 
+                       where a1.id = t1.album_id  and t1.id =pt1.track_id and a1.id = t1.album_id  and t2.id =pt2.track_id 
+                       and pt1.playlist_id =pt2.playlist_id  and a1.id <a2.id """
+
+            cursor.execute(query)
+            for row in cursor:
+
+
+
+
+
+
