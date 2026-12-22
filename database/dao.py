@@ -37,11 +37,11 @@ class DAO:
 
         try:
 
-         query= """ SELECT a.id, a.artist_id, a.title , sum(t.milliseconds) as d
+         query= """ SELECT a.id, a.artist_id, a.title , sum(t.milliseconds) as durata
                     from album a, track t 
                     where a.id=t.id 
                     group by a.id,a.artist_id ,a.title 
-                    HAVING d > %s
+                    HAVING durata > %s
                     """
 
          cursor.execute(query,(d),)
