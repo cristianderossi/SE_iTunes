@@ -85,8 +85,10 @@ class DAO:
 
             cursor.execute(query)
             for row in cursor:
+                a1=row['a1']
+                a2=row['a2']
 
-                result.append(row)
+                result.append((a1,a2))
 
         finally:
             cursor.close()
