@@ -44,7 +44,7 @@ class DAO:
                     HAVING durata > %s
                     """
 
-         cursor.execute(query,(d),)
+         cursor.execute(query,(d*60000),)
 
          for row in cursor:
             album = Album(
