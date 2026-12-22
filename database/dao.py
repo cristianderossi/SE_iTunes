@@ -40,8 +40,8 @@ class DAO:
          query= """ SELECT a.id, a.artist_id, a.title , sum(t.milliseconds) as d
                     from album a, track t 
                     where a.id=t.id 
-                    group by a.id,a.artist_id ,.a.title 
-                    HAVING d > 120
+                    group by a.id,a.artist_id ,a.title 
+                    HAVING d > %s
                     """
 
          cursor.execute(query,(d),)
