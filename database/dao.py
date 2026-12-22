@@ -50,7 +50,8 @@ class DAO:
             album = Album(
                 id=row['id'],
                 title=row['title'],
-                artist_id=row['artist_id']
+                artist_id=row['artist_id'],
+                durata=row['durata']
             )
 
             result.append(album)
