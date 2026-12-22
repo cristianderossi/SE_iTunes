@@ -22,8 +22,8 @@ class DAO:
         conn.close()
         return result
 
-
-    def minuti(self,d,):
+    @staticmethod
+    def minuti(d,):
 
         cnx=DBConnect.get_connection()
         result = []
@@ -44,7 +44,7 @@ class DAO:
                     HAVING durata > %s
                     """
 
-         cursor.execute(query,(d*60000),)
+         cursor.execute(query,(d*60000,))
 
          for row in cursor:
             album = Album(
@@ -61,9 +61,4 @@ class DAO:
           cnx.close()
 
         return result
-
-
-
-
-
 
