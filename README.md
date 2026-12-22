@@ -21,7 +21,7 @@ dai dati di un utente reale e contiene le seguenti tabelle:
   - **id**
   - title
   - artist_id
-- `track`: contiene le informazioni sulle canzoni:
+- `album.py`: contiene le informazioni sulle canzoni:
   - **id**
   - name
   - album_id

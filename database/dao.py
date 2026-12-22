@@ -1,7 +1,7 @@
 from unittest import result
 
 from database.DB_connect import DBConnect
-from model.track import Track
+from model.album import Album
 
 class DAO:
     @staticmethod
@@ -37,21 +37,23 @@ class DAO:
 
         try:
 
-         query= """ SELECT id 
-                  from album as  a
-                   where a.id>%S
+         query= """ SELECT a.id, a.artist_id, a.title , sum(t.milliseconds) as d
+                    from album a, track t 
+                    where a.id=t.id 
+                    group by a.id,a.artist_id ,.a.title 
+                    HAVING d > 120
                     """
 
-         cursor.execute(query)
+         cursor.execute(query,(d),)
 
          for row in cursor:
-            track=Track(
+            album = Album(
                 id=row['id'],
                 title=row['title'],
                 artist_id=row['artist_id']
             )
 
-            result.append(track)
+            result.append(album)
 
         finally:
           cursor.close()
