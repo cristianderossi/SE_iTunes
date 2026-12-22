@@ -6,4 +6,6 @@ class Album:
 	id:int
 	title:str
 	artist_id:str
+	durata:int
+
 

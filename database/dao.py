@@ -39,7 +39,7 @@ class DAO:
 
          query= """ SELECT a.id, a.artist_id, a.title , sum(t.milliseconds) as durata
                     from album a, track t 
-                    where a.id=t.id 
+                    where a.id=t.album_id 
                     group by a.id,a.artist_id ,a.title 
                     HAVING durata > %s
                     """
