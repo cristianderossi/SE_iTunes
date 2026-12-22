@@ -1,2 +1,6 @@
 class Model:
-    pass
+    def __init__(self):
+        self.G=nx.Graph()
+
+
+
