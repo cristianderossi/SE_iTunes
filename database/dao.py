@@ -86,6 +86,15 @@ class DAO:
             cursor.execute(query)
             for row in cursor:
 
+                result.append(row)
+
+        finally:
+            cursor.close()
+            cnx.close()
+
+        return result
+
+
 
 
 
