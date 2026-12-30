@@ -26,6 +26,30 @@ class Model:
      if self.nodi is None:
          return False
 
+     self.G.add_nodes_from(self.nodi)
+
+
+     archi=DAO.archi()
+
+
+     if archi is None:
+         return False
+
+     for a1,a2 in archi:
+
+         if a1 in self.id_map and a2 in self.id_map:
+             self.G.add_edge(a1,a2)
+
+
+
+
+
+
+
+
+
+
+
 
 
 
