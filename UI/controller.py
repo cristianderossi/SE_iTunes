@@ -11,26 +11,29 @@ class Controller:
         """ Handler per gestire creazione del grafo """""
         # TODO
 
-
         try:
-            d = self.int(self._view.txt_durata.value, "Soglia", minimo=1)
+
+
+
+            d= self.int(self._view.txt_durata.value, "Soglia", minimo=1)
             if d is None:
+        except (ValueError, TypeError):
                 return
             # se la soglia e' in minuti e nel DB ci sono millisecondi: converti nel DAO o qui
 
             ok = self._model.build_graph(d)
-            if not ok:
+        if not ok:
                 self._view.show_alert("Errore di connessione al database")
                 return
 
-            risultati = self._view.lista_visualizzazione_1.controls
-            risultati.controls.clear()
-            if self._model.grafo_vuoto():
+        risultati = self._view.lista_visualizzazione_1.controls
+        risultati.controls.clear()
+        if self._model.grafo_vuoto():
                 risultati.controls.append(ft.Text("Il grafo non contiene nodi: prova con una soglia diversa"))
                 self._view.update()
                 return
 
-            risultati.controls.append(ft.Text(
+        risultati.controls.append(ft.Text(
                 f"Grafo creato: {self._model.get_num_nodi()} nodi, {self._model.get_num_archi()} archi"))
 
             # min/max pesi (se richiesti)
