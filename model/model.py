@@ -26,6 +26,8 @@ class Model:
      if self.nodi is None:
          return False
 
+     self.id_map = {a.id: a for a in self.nodi}
+
      self.G.add_nodes_from(self.nodi)
 
 
