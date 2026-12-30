@@ -43,14 +43,14 @@ class Model:
              self.G.add_edge(a1,a2)
 
 
-     def get_nodi_ordinati(self):
+    def get_nodi_ordinati(self):
 
          return sorted(self.G.nodes, key=lambda n: n.nome)
 
 
 
 
-     def dimensione_componente(self,a1):
+    def dimensione_componente(self,a1):
 
 
          componente=nx.nodes(self.G,a1)
