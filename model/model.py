@@ -7,21 +7,31 @@ class Model:
     def __init__(self):
         self.G=nx.Graph()
         self.nodi=[]
-        self.archi={}
+        self.id_map={}
         self.best=[]
         self.peso=-1
 
 
 
 
-def crea_grafo(self,nodi):
+    def crea_grafo(self,d):
 
-    if self.G is None:
+     if self.G is None:
         self.G=nx.Graph()
 
-    self.G.clear()
+     self.G.clear()
 
-    album=Dao.archi()
+     self.nodi=DAO.minuti(d)
+
+     if self.nodi is None:
+         return False
+
+
+
+
+
+
+
 
 
 
