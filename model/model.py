@@ -41,6 +41,18 @@ class Model:
              self.G.add_edge(a1,a2)
 
 
+     def get_nodi_ordinati(self):
+
+         return sorted(self.G.nodes, key=lambda n: n.nome)
+
+
+
+
+
+
+
+
+
 
 
 
