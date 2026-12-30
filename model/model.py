@@ -71,6 +71,11 @@ class Model:
         return self.G.number_of_edges()
 
 
+    def get_nodo(self, id_album):
+        return self.id_map.get(id_album)
+
+
+
 
 
 
