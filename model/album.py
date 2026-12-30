@@ -14,3 +14,5 @@ def __hash__(self):
 
 def __eq__(self, other):
      return isinstance(other, Album) and self.id == other.id
+
+
