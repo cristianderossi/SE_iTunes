@@ -28,27 +28,7 @@ class Controller:
 
         risultati.controls.append(ft.Text(
                 f"Grafo creato: {self._model.get_num_nodi()} nodi, {self._model.get_num_archi()} archi"))
-
-            # min/max pesi (se richiesti)
-            # mn, mx = self._model.peso_min_max()
-            # risultati.controls.append(ft.Text(f"Peso minimo: {mn}, peso massimo: {mx}"))
-
-
-            # abilita i controlli che "si attivano solo dopo la creazione del grafo"
-
         self._view.update()
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
