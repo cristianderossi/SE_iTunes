@@ -39,7 +39,7 @@ class Controller:
 
             # abilita i controlli che "si attivano solo dopo la creazione del grafo"
 
-            self._view.update()
+        self._view.update()
 
 
 
