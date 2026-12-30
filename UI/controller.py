@@ -14,7 +14,6 @@ class Controller:
         try:
 
 
-
             d= self.int(self._view.txt_durata.value, "durata", minimo=1)
             if d is None:
         except (ValueError, TypeError):
