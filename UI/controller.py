@@ -14,13 +14,11 @@ class Controller:
         try:
 
 
-            d=int(self._view.txt_durata.value, "durata", minimo=1)
+            d=int(self._view.txt_durata.value)
 
         except (ValueError, TypeError):
 
-            # se la soglia e' in minuti e nel DB ci sono millisecondi: converti nel DAO o qui
-
-            ok = self._model.crea_grafo(d)
+        ok = self._model.crea_grafo(d)
         if not ok:
                 self._view.show_alert("Errore di connessione al database")
                 return
