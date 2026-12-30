@@ -40,7 +40,7 @@ class Model:
      for a1,a2 in archi:
 
          if a1 in self.id_map and a2 in self.id_map:
-             self.G.add_edge(id_map[a1],id_mao[a2])
+             self.G.add_edge(self.id_map[a1],self.id_map[a2])
 
 
     def get_nodi_ordinati(self):
