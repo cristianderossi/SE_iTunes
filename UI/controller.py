@@ -15,9 +15,9 @@ class Controller:
 
 
             d= self.int(self._view.txt_durata.value, "durata", minimo=1)
-            if d is None:
+
         except (ValueError, TypeError):
-                return
+
             # se la soglia e' in minuti e nel DB ci sono millisecondi: converti nel DAO o qui
 
             ok = self._model.crea_grafo(d)
