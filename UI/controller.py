@@ -15,23 +15,19 @@ class Controller:
 
 
 
-            d= self.int(self._view.txt_durata.value, "Soglia", minimo=1)
+            d= self.int(self._view.txt_durata.value, "durata", minimo=1)
             if d is None:
         except (ValueError, TypeError):
                 return
             # se la soglia e' in minuti e nel DB ci sono millisecondi: converti nel DAO o qui
 
-            ok = self._model.build_graph(d)
+            ok = self._model.crea_grafo(d)
         if not ok:
                 self._view.show_alert("Errore di connessione al database")
                 return
 
-        risultati = self._view.lista_visualizzazione_1.controls
+        risultati = self._view.lista_visualizzazione_1
         risultati.controls.clear()
-        if self._model.grafo_vuoto():
-                risultati.controls.append(ft.Text("Il grafo non contiene nodi: prova con una soglia diversa"))
-                self._view.update()
-                return
 
         risultati.controls.append(ft.Text(
                 f"Grafo creato: {self._model.get_num_nodi()} nodi, {self._model.get_num_archi()} archi"))
@@ -40,12 +36,9 @@ class Controller:
             # mn, mx = self._model.peso_min_max()
             # risultati.controls.append(ft.Text(f"Peso minimo: {mn}, peso massimo: {mx}"))
 
-            self._popola_dropdown_nodi(self._view.dd_nodo)
+
             # abilita i controlli che "si attivano solo dopo la creazione del grafo"
-            self._view.dd_nodo.disabled = False
-            self._view.btn_analisi.disabled = False
-            self._view.txt_L.disabled = False
-            self._view.btn_ricorsione.disabled = False
+
             self._view.update()
 
 
