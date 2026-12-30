@@ -14,7 +14,7 @@ class Controller:
         try:
 
 
-            d= self.int(self._view.txt_durata.value, "durata", minimo=1)
+            d=int(self._view.txt_durata.value, "durata", minimo=1)
 
         except (ValueError, TypeError):
 
