@@ -42,6 +42,9 @@ class Model:
          if a1 in self.id_map and a2 in self.id_map:
              self.G.add_edge(self.id_map[a1],self.id_map[a2])
 
+     return True
+
+
 
     def get_nodi_ordinati(self):
 
@@ -56,6 +59,18 @@ class Model:
          componente=nx.nodes(self.G,a1)
 
          return len(componente), sum(a.durata for a in componente)
+
+
+    def get_num_nodi(self):
+
+        return self.G.number_of_nodes()
+
+
+
+    def get_num_archi(self):
+        return self.G.number_of_edges()
+
+
 
 
 
