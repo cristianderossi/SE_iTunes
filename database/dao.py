@@ -51,7 +51,7 @@ class DAO:
                 id=row['id'],
                 title=row['title'],
                 artist_id=row['artist_id'],
-                durata=row['durata']
+                durata=float(row['durata'])/60000
             )
 
             result.append(album)
