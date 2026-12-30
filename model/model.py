@@ -56,7 +56,7 @@ class Model:
     def dimensione_componente(self,a1):
 
 
-         componente=nx.nodes(self.G,a1)
+         componente=nx.node_connected_component(self.G,a1)
 
          return len(componente), sum(a.durata for a in componente)
 
